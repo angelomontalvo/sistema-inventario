@@ -1,0 +1,81 @@
+<!-- components/payment/payment.component.html -->
+<h2 class="titulo">Gestión Financiera</h2>
+
+<div class="payment-container">
+  <!-- Formulario de Transacciones -->
+  <form (ngSubmit)="agregarTransaccion()" #form="ngForm" class="formulario-transaccion">
+    <div class="form-group">
+      <label for="tipo">Tipo</label>
+      <select id="tipo" [(ngModel)]="nuevaTransaccion.tipo" name="tipo" required>
+        <option value="" disabled>Selecciona un tipo</option>
+        <option value="ingreso">Ingreso</option>
+        <option value="egreso">Egreso</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="descripcion">Descripción</label>
+      <input id="descripcion" type="text" [(ngModel)]="nuevaTransaccion.descripcion" name="descripcion" required />
+    </div>
+
+    <div class="form-group">
+      <label for="monto">Monto</label>
+      <input id="monto" type="number" [(ngModel)]="nuevaTransaccion.monto" name="monto" required />
+    </div>
+
+    <div class="form-group">
+      <label for="fecha">Fecha</label>
+      <input id="fecha" type="date" [(ngModel)]="nuevaTransaccion.fecha" name="fecha" required />
+    </div>
+
+    <button type="submit" [disabled]="!form.valid">Agregar Transacción</button>
+  </form>
+
+  <!-- Resumen Financiero -->
+  <div class="resumen">
+    <h3>Resumen del Mes</h3>
+    <p><strong>Total Ingresos:</strong> S/ {{ totalIngresos | number: '1.2-2' }}</p>
+    <p><strong>Total Egresos:</strong> S/ {{ totalEgresos | number: '1.2-2' }}</p>
+    <p><strong>Saldo Neto:</strong> S/ {{ saldo | number: '1.2-2' }}</p>
+  </div>
+
+  <button (click)="exportarTransaccionesAExcel()">
+  📤 Exportar a Excel
+  </button>
+
+  <!-- Gráfico de Ingresos Manuales -->
+  <div class="grafico">
+    <h3>Ingresos del Mes Actual</h3>
+    <canvas id="graficoIngresos"></canvas>
+  </div>
+
+  <!-- Gráfico de Ventas por Pedidos -->
+  <div class="grafico">
+    <h3>Ventas Registradas (Pedidos)</h3>
+    <canvas id="graficoVentas"></canvas>
+  </div>
+
+  <!-- Tabla de Transacciones Manuales -->
+  <table class="tabla-transacciones">
+    <thead>
+      <tr>
+        <th>Tipo</th>
+        <th>Descripción</th>
+        <th>Monto</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of transacciones">
+        <td>{{ t.tipo }}</td>
+        <td>{{ t.descripcion }}</td>
+        <td>S/ {{ t.monto }}</td>
+        <td>{{ t.fecha }}</td>
+        <td>
+          <button (click)="eliminarTransaccion(t.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

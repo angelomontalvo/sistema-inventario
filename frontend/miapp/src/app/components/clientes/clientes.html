@@ -1,0 +1,105 @@
+<!--components/clientes
+
+clientes.html-->
+<h2>Gestión de Clientes</h2>
+
+<div *ngIf="mensaje" [ngClass]="{'alerta': true, 'success': colorMensaje === 'success', 'danger': colorMensaje === 'danger'}">
+  {{ mensaje }}
+</div>
+
+<div class="clientes-wrapper">
+  <div *ngIf="advertencia" class="alerta">
+    {{ advertencia }}
+  </div>
+
+  <form (ngSubmit)="modoEdicion ? actualizarCliente() : agregarCliente()" #form="ngForm">
+    <div class="form-group">
+      <label for="nombre">Nombre</label>
+      <input type="text" placeholder="Nombre" [(ngModel)]="clienteNuevo.nombre" name="nombre" required />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" placeholder="Email" [(ngModel)]="clienteNuevo.email" name="email" required />
+    </div>
+
+    <div class="form-group">
+      <label for="telefono">Teléfono</label>
+      <input type="text" placeholder="Teléfono" [(ngModel)]="clienteNuevo.telefono" name="telefono" required />
+    </div>
+
+    <div class="form-group">
+      <label for="direccion">Dirección</label>
+      <input type="text" placeholder="Dirección" [(ngModel)]="clienteNuevo.direccion" name="direccion" required />
+    </div>
+
+    <div class="form-group">
+      <label for="tipo">Tipo</label>
+      <select [(ngModel)]="clienteNuevo.tipo" name="tipo" required>
+        <option value="" disabled selected>Seleccionar tipo</option>
+        <option value="natural">Natural</option>
+        <option value="jurídico">Jurídico</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="compras">Compras</label>
+      <input type="number" placeholder="Compras" [(ngModel)]="clienteNuevo.compras" name="compras" required />
+    </div>
+
+    <div class="form-group">
+      <label for="pedidos">Pedidos</label>
+      <input type="number" placeholder="Pedidos" [(ngModel)]="clienteNuevo.pedidos" name="pedidos" required />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit">{{ modoEdicion ? 'Actualizar' : 'Agregar' }}</button>
+      <button type="button" *ngIf="modoEdicion" (click)="cancelarEdicion()">Cancelar</button>
+    </div>
+  </form>
+
+  <hr />
+
+  <div class="tabla-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Teléfono</th>
+          <th>Dirección</th>
+          <th>Tipo</th>
+          <th>Compras</th>
+          <th>Pedidos</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of clientes">
+          <td>{{ c.nombre }}</td>
+          <td>{{ c.email }}</td>
+          <td>{{ c.telefono }}</td>
+          <td>{{ c.direccion }}</td>
+          <td>{{ c.tipo }}</td>
+          <td>{{ c.compras }}</td>
+          <td>{{ c.pedidos }}</td>
+          <td class="acciones">
+            <button class="btn-editar" (click)="editarCliente(c)">✏️</button>
+            <button class="btn-eliminar" (click)="mostrarConfirmacion(c.id)">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal de Confirmación -->
+  <div class="modal" *ngIf="mostrarModal">
+    <div class="modal-content">
+      <h3>¿Estás seguro de eliminar este cliente?</h3>
+      <div class="modal-buttons">
+        <button class="cancelar" (click)="cancelarEliminacion()">Cancelar</button>
+        <button class="confirmar" (click)="confirmarEliminacion()">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>

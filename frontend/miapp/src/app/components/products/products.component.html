@@ -1,0 +1,44 @@
+<!--components/products
+
+//products.component.html-->
+<h2>Catálogo de Productos</h2>
+
+<div class="products-wrapper">
+  <ng-container *ngIf="!cargando; else cargandoTemplate">
+    <!-- Sección con stock -->
+    <h3 class="subtitulo">Productos con stock</h3>
+    <div *ngIf="productosConStock.length > 0; else sinConStock" class="catalogo">
+      <div class="producto-card" *ngFor="let producto of productosConStock">
+        <img [src]="producto.imagen_url || 'assets/producto_default.jpg'" alt="Imagen de {{ producto.nombre }}" />
+        <h3>{{ producto.nombre }}</h3>
+        <p>{{ producto.descripcion }}</p>
+        <p class="precio">S/ {{ producto.precio }}</p>
+        <p class="stock">Stock disponible: {{ producto.stock }}</p>
+      </div>
+    </div>
+
+    <!-- Sección sin stock -->
+    <h3 class="subtitulo">Productos sin stock</h3>
+    <div *ngIf="productosSinStock.length > 0; else sinSinStock" class="catalogo">
+      <div class="producto-card agotado" *ngFor="let producto of productosSinStock">
+        <img [src]="producto.imagen_url || 'assets/producto_default.jpg'" alt="Imagen de {{ producto.nombre }}" />
+        <h3>{{ producto.nombre }}</h3>
+        <p>{{ producto.descripcion }}</p>
+        <p class="precio">S/ {{ producto.precio }}</p>
+        <p class="stock agotado-texto">Producto agotado</p>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #cargandoTemplate>
+    <p>Cargando productos...</p>
+  </ng-template>
+
+  <ng-template #sinConStock>
+    <p>No hay productos disponibles en stock.</p>
+  </ng-template>
+
+  <ng-template #sinSinStock>
+    <p>No hay productos agotados.</p>
+  </ng-template>
+</div>

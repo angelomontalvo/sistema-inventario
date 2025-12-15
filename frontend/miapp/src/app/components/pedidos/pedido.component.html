@@ -1,0 +1,83 @@
+<!--pedido.component.html-->
+<h2>Gestión de Pedidos</h2>
+
+<div class="pedidos-wrapper">
+  <div *ngIf="advertencia" class="alerta">
+    {{ advertencia }}
+  </div>
+
+  <form (ngSubmit)="agregarPedido()" #form="ngForm">
+    <div class="form-group">
+      <label for="cliente">Cliente</label>
+      <select [(ngModel)]="nuevoPedido.cliente.id" name="cliente" required>
+        <option value="" disabled selected>Selecciona cliente</option>
+        <option *ngFor="let c of clientes" [value]="c.id">{{ c.nombre }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="producto">Producto</label>
+      <select [(ngModel)]="nuevoPedido.producto.id" name="producto" required>
+        <option value="" disabled selected>Selecciona producto</option>
+        <option *ngFor="let p of productos" [value]="p.id">
+          {{ p.nombre }} (Stock: {{ p.stock }})
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="cantidad">Cantidad</label>
+      <input type="number" min="1" [(ngModel)]="nuevoPedido.cantidad" name="cantidad" required />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="guardando || !form.valid">Agregar Pedido</button>
+    </div>
+  </form>
+
+  <hr />
+
+  <div class="tabla-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Cliente</th>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let pedido of pedidos">
+          <td>{{ pedido.id }}</td>
+          <td>{{ pedido.cliente.nombre }}</td>
+          <td>{{ pedido.producto.nombre }}</td>
+          <td>{{ pedido.cantidad }}</td>
+          <td>{{ pedido.fecha }}</td>
+          <td>
+            <span [ngClass]="{
+              'estado-pendiente': pedido.estado === 'Pendiente',
+              'estado-entregado': pedido.estado === 'Entregado',
+              'estado-cancelado': pedido.estado === 'Cancelado'
+            }">
+              {{ pedido.estado }}
+            </span>
+          </td>
+          <td class="acciones">
+            <ng-container *ngIf="pedido.estado === 'Pendiente'; else estadoFinalizado">
+              <button class="btn-entregar" (click)="marcarComoEntregado(pedido)">✔️ Entregar</button>
+              <button class="btn-cancelar" (click)="cancelarPedido(pedido)">❌ Cancelar</button>
+            </ng-container>
+            <ng-template #estadoFinalizado>
+              <span class="badge">{{ pedido.estado }}</span>
+            </ng-template>
+            <button class="btn-eliminar" (click)="eliminarPedido(pedido.id!)">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

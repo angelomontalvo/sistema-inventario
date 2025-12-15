@@ -1,0 +1,24 @@
+<!-- app.html -->
+<div class="layout-wrapper">
+  <div class="layout">
+    <aside *ngIf="!isAuthRoute" class="sidebar">
+      <div class="admin-box">
+        <div class="admin-avatar">👤</div>
+        <p>Sesión de admin</p>
+      </div>
+
+      <nav class="menu">
+        <button (click)="irARuta('/products')">📦 Productos</button>
+        <button (click)="irARuta('/inventory')">🗃️ Inventario</button>
+        <button (click)="irARuta('/payment')">💳 Balance</button>
+        <button (click)="irARuta('/clientes')">👥 Clientes</button>
+        <button (click)="irARuta('/pedidos')">🧾 Pedidos</button>
+        <button (click)="cerrarSesion()">🔒 Cerrar Sesión</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

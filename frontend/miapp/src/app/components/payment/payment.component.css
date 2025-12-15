@@ -1,0 +1,209 @@
+:host {
+  display: block;
+  background-color: #f0f2f5;
+  padding: 1rem;
+  min-height: 100vh;
+}
+
+/* Título centrado */
+.titulo {
+  text-align: center;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  color: #3783df;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* Contenedor principal */
+.payment-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+/* ========== FORMULARIO ========== */
+form,
+.formulario-transaccion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  justify-content: space-between;
+}
+
+.form-group {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #444;
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 100%;
+}
+
+/* Botón guardar/enviar */
+button[type="submit"],
+form button {
+  padding: 0.75rem 1.5rem;
+  background-color: #3783df;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  align-self: flex-end;
+}
+
+button[type="submit"]:hover,
+form button:hover {
+  background-color: #145dbf;
+}
+
+/* ========== TABLA DE TRANSACCIONES ========== */
+.tabla-transacciones,
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+th, td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+thead,
+.tabla-transacciones th {
+  background-color: #e7f0fd;
+  color: #3783df;
+}
+
+.tabla-transacciones tr:hover {
+  background-color: #f5f9ff;
+}
+
+td button {
+  background-color: #d9534f;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+td button:hover {
+  background-color: #c9302c;
+}
+
+/* ========== RESUMEN ========== */
+.resumen,
+.resumen-financiero {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: #f0f2f5;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.resumen h3,
+.resumen-financiero h3 {
+  margin-bottom: 1rem;
+  color: #3783df;
+}
+
+.resumen p,
+.resumen-financiero p {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+  color: #333;
+}
+
+/* ========== GRÁFICO ========== */
+.grafico {
+  margin-bottom: 2rem;
+  background-color: #e7f0fd;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.grafico h3 {
+  margin-bottom: 1rem;
+  color: #3783df;
+  text-align: center;
+}
+
+canvas {
+  width: 100% !important;
+  max-height: 400px;
+}
+
+canvas#graficoVentas {
+  max-height: 300px;
+  width: 100%;
+}
+
+/* ========== Botón Excel ========== */
+.btn-excel {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  background-color: #3783df;
+  color: white;
+  font-weight: bold;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-excel:hover {
+  background-color: #145dbf;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  form,
+  .formulario-transaccion {
+    flex-direction: column;
+  }
+
+  .form-group {
+    width: 100%;
+  }
+
+  .btn-excel {
+    position: static;
+    margin-bottom: 1rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .tabla-transacciones th,
+  .tabla-transacciones td {
+    font-size: 0.85rem;
+  }
+}

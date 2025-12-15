@@ -1,0 +1,115 @@
+:host {
+  display: block;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f0f2f5;
+}
+
+/* Contenedor adaptable */
+.layout-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* Bloque principal adaptable con sombras */
+.layout {
+  display: flex;
+  height: 90vh;
+  width: 100%;
+  max-width: 95vw;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* Menú lateral */
+.sidebar {
+  background-color: #3783df;
+  padding: 1.5rem 1rem;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 2rem;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+
+/* Perfil Admin */
+.admin-box {
+  text-align: center;
+  padding: 1rem;
+  background-color: #f0f1f5;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.admin-avatar {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Botones del menú */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.menu button {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  background-color: transparent;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.menu button:hover,
+.menu button.active {
+  background-color: #e0e5ea;
+  color: #1e40af;
+}
+
+/* Contenido principal */
+.content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background-color: #f0f1f5;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+    height: auto;
+    max-height: 100%;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .content {
+    border-radius: 0 0 16px 16px;
+  }
+}

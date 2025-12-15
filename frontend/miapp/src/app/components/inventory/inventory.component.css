@@ -1,0 +1,236 @@
+:host {
+  display: block;
+  padding: 2rem;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f0f2f5;
+}
+
+/* Título externo */
+h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #3783df;
+}
+
+/* Caja envolvente principal */
+.inventario-wrapper {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Formulario y botones adaptados a estilo Facebook */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #1f2937;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="file"] {
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  background-color: #f9fafb;
+}
+
+.form-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+form button {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #3783df;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.3s;
+}
+
+form button:hover {
+  background-color: #1e40af;
+}
+
+form button[type="button"] {
+  background-color: #6b7280;
+}
+form button[type="button"]:hover {
+  background-color: #4b5563;
+}
+
+/* Tabla */
+.tabla-responsive {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  border-radius: 8px;
+  background-color: white;
+}
+
+th, td {
+  padding: 0.8rem;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+}
+
+th {
+  background-color: #eff2f8;
+  font-weight: 600;
+  color: #3783df;
+}
+
+td.acciones {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Botones acción */
+.btn-editar {
+  background-color: #3783df;
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn-editar:hover {
+  background-color: #2563eb;
+}
+
+.btn-eliminar {
+  background-color: #ef4444;
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn-eliminar:hover {
+  background-color: #dc2626;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  max-width: 90%;
+}
+
+.modal-buttons {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.modal-buttons .cancelar,
+.modal-buttons .confirmar {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-buttons .cancelar {
+  background-color: #6b7280;
+  color: white;
+}
+.modal-buttons .cancelar:hover {
+  background-color: #4b5563;
+}
+
+.modal-buttons .confirmar {
+  background-color: #dc2626;
+  color: white;
+}
+.modal-buttons .confirmar:hover {
+  background-color: #b91c1c;
+}
+
+/* Alertas */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.alert-success {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #10b981;
+}
+
+.alert-danger {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #f87171;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  form {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .form-group {
+    width: 100%;
+  }
+
+  table {
+    font-size: 13px;
+  }
+
+  td.acciones {
+    flex-direction: column;
+  }
+}
